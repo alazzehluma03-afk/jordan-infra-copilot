@@ -1,0 +1,85 @@
+{
+  "system_metadata": {
+    "architecture_version": "3.0.0-Beta",
+    "deployment_environment": "Simulation-Runtime",
+    "supported_regions": ["Amman-West", "Irbid-Center"]
+  },
+  "knowledge_graph": {
+    "nodes": [
+      {
+        "id": "FIBER-7TH-MAIN",
+        "type": "Backbone_Cable",
+        "properties": {
+          "capacity_gbps": 100,
+          "geospatial_coordinates": [31.9524, 35.8601],
+          "assigned_zone": "Amman-West"
+        }
+      },
+      {
+        "id": "TOWER-7TH-RESIDENTIAL",
+        "type": "GNodeB_5G",
+        "properties": {
+          "max_concurrent_sessions": 5000,
+          "geospatial_coordinates": [31.9535, 35.8615],
+          "assigned_zone": "Amman-West"
+        }
+      },
+      {
+        "id": "TOWER-8TH-BACKUP",
+        "type": "eNodeB_4G",
+        "properties": {
+          "max_concurrent_sessions": 2000,
+          "geospatial_coordinates": [31.9510, 35.8500],
+          "assigned_zone": "Amman-West"
+        }
+      },
+      {
+        "id": "FIBER-IRBID-UNIVERSITY",
+        "type": "Backbone_Cable",
+        "properties": {
+          "capacity_gbps": 40,
+          "geospatial_coordinates": [32.5476, 35.8562],
+          "assigned_zone": "Irbid-Center"
+        }
+      },
+      {
+        "id": "TOWER-IRBID-STUDENTS",
+        "type": "GNodeB_5G",
+        "properties": {
+          "max_concurrent_sessions": 8000,
+          "geospatial_coordinates": [32.5485, 35.8575],
+          "assigned_zone": "Irbid-Center"
+        }
+      }
+    ],
+    "edges": [
+      {"source": "FIBER-7TH-MAIN", "target": "TOWER-7TH-RESIDENTIAL", "relationship": "PROVIDES_BACKHAUL"},
+      {"source": "FIBER-7TH-MAIN", "target": "TOWER-8TH-BACKUP", "relationship": "SECONDARY_BACKUP_PATH"},
+      {"source": "FIBER-IRBID-UNIVERSITY", "target": "TOWER-IRBID-STUDENTS", "relationship": "PROVIDES_BACKHAUL"}
+    ]
+  },
+  "predictive_telemetry": {
+    "temporal_load_profiles": {
+      "Amman-West": {
+        "nominal_hourly_load_percentage": [45, 42, 38, 35, 40, 50, 65, 75, 80, 82, 85, 88, 90, 87, 85, 89, 92, 95, 91, 88, 80, 70, 60, 50],
+        "anomaly_baseline_score": [0.01, 0.02, 0.01, 0.01, 0.03, 0.05, 0.12, 0.15, 0.22, 0.18, 0.15, 0.25, 0.30, 0.28, 0.35, 0.40, 0.88, 0.94, 0.75, 0.45, 0.20, 0.10, 0.05, 0.02]
+      },
+      "Irbid-Center": {
+        "nominal_hourly_load_percentage": [30, 25, 20, 15, 20, 35, 60, 85, 95, 98, 94, 91, 88, 85, 80, 75, 70, 65, 68, 72, 70, 65, 55, 40],
+        "anomaly_baseline_score": [0.02, 0.01, 0.01, 0.01, 0.02, 0.08, 0.25, 0.89, 0.96, 0.98, 0.91, 0.70, 0.50, 0.40, 0.30, 0.25, 0.20, 0.18, 0.22, 0.30, 0.25, 0.15, 0.08, 0.04]
+      }
+    }
+  },
+  "regulatory_compliance_matrix": [
+    {
+      "chunk_id": "TRC-DIRECTIVE-2024-SEC12",
+      "regulatory_source": "TRC_Quality_of_Service_Directives_v4.pdf",
+      "extracted_context": "Under severe backbone disruptions inside dynamic urban cores, operators must execute automated infrastructure failover strategies within a maximum critical window of 45 minutes. Failure to bypass the fault triggers immediate Tier-1 financial liability protocols under Article 44."
+    },
+    {
+      "chunk_id": "SOP-ENG-GEN-09",
+      "regulatory_source": "Standard_Operating_Procedures_Auxiliary_Power.pdf",
+      "extracted_context": "Auxiliary micro-generation units deployed across primary switching hubs are rated for high-density load distributions not exceeding 4 consecutive operational hours when concurrent total network strain surpasses the 85% volumetric threshold."
+    }
+  ]
+}
